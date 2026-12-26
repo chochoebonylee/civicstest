@@ -15,7 +15,7 @@ button{cursor:pointer}button.p,nav button[aria-pressed=true]{background:var(--ac
 nav,.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
 .mut{color:var(--mut);font-size:.9rem}.tip{border-left:4px solid var(--acc);padding-left:12px}ul{margin:8px 0;padding-left:20px}.ok{color:var(--ok)}summary{cursor:pointer}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}input[type=search]{width:100%}
-.photo{text-align:center;border-style:dashed}.photo img{display:block;max-width:100%;max-height:360px;margin:0 auto 10px;border-radius:8px}.photo input{max-width:100%}
+.photo{text-align:center;border-style:dashed}.photo img{display:block;max-width:100%;max-height:360px;margin:0 auto 10px;border-radius:8px}.photo input{max-width:100%}.photo.pair{display:flex;gap:10px;align-items:center}.pair img{flex:1;min-width:0;margin:0;object-fit:contain}
 </style>
 </head>
 <body>
@@ -42,7 +42,7 @@ function photoBox(){return `<div class="card photo">${photo?`<img src="${esc(pho
 function addPhoto(file){const url=URL.createObjectURL(file),img=new Image();
 img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);photo=c.toDataURL('image/jpeg',.85);let kept=true;try{localStorage.setItem('civicsPhoto',photo)}catch(e){kept=false}render();if(!kept)document.getElementById('photoMsg').textContent='Shown for now, but this browser could not save it.'};
 img.onerror=()=>{URL.revokeObjectURL(url);document.getElementById('photoMsg').textContent='That file could not be opened. Try a JPG or PNG.'};img.src=url}
-function home(){return '<div class="card photo"><img src="ebony.jpeg" alt="Chocho Tomo"></div>'+`
+function home(){return '<div class="card photo pair"><img src="ebony.jpeg" alt="Chocho Tomo"><img src="arthur.jpeg" alt="Second photo"></div>'+`
 <div class="card"><h2>Murfreesboro-specific answers</h2><table>${[23,29,61,62,30,38,39,57].map(n=>`<tr><td>${esc(by(n).q)}</td><td><b>${esc(by(n).a[0])}</b></td></tr>`).join('')}</table></div>
 <div class="card tip"><h2>Exam tips</h2><ul>${tips.map(t=>'<li>'+t+'</li>').join('')}</ul></div>`}
 const cats=[...new Set(Q.map(q=>q.c))];
